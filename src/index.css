@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #f4efe4;
+  --color-paper-deep: #ece4d4;
+  --color-card: #fffdf7;
+  --color-ink: #26231f;
+  --color-ink-soft: #6d6559;
+  --color-line: #ddd3c3;
+  --color-terracotta: #a24d35;
+  --color-terracotta-dark: #7d3726;
+  --color-olive: #5e6b51;
+  --color-gold: #b1833f;
+  --color-success: #3f6b53;
+  --color-warning: #9a6a2f;
+}
+
+@layer base {
+  html {
+    min-height: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(circle at 8% 4%, rgb(162 77 53 / 7%), transparent 30rem),
+      radial-gradient(circle at 96% 0%, rgb(94 107 81 / 9%), transparent 28rem);
+    background-attachment: fixed;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgb(162 77 53 / 20%);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 3px;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .page-shell {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 2rem 1.25rem 7rem;
+  }
+
+  .paper-card {
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-card);
+    box-shadow:
+      0 1px 0 rgb(38 35 31 / 3%),
+      0 24px 48px -40px rgb(38 35 31 / 35%);
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-terracotta);
+  }
+
+  .display-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  .word-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .hairline {
+    height: 1px;
+    background: var(--color-line);
+  }
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .page-shell {
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

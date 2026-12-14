@@ -1,0 +1,126 @@
+import { Flame, House, Library, Play, TriangleAlert } from 'lucide-react'
+import { Link, NavLink, Outlet } from 'react-router-dom'
+import { useStudy } from '../context/StudyContext'
+
+const navItems = [
+  { to: '/', label: 'Inicio', icon: House, end: true },
+  { to: '/biblioteca', label: 'Biblioteca', icon: Library, end: false },
+  { to: '/estudiar', label: 'Estudiar', icon: Play, end: false },
+]
+
+function navLinkClass(isActive: boolean): string {
+  return `rounded-full px-3 py-2 text-sm transition ${
+    isActive
+      ? 'bg-paper-deep text-ink'
+      : 'text-ink-soft hover:bg-paper-deep/60 hover:text-ink'
+  }`
+}
+
+export function Layout() {
+  const { data, storageWarning } = useStudy()
+  const streak = data.streak.current
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/85 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+          <Link to="/" className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-terracotta text-paper">
+              <span className="font-display text-lg italic leading-none">s</span>
+            </span>
+            <span className="leading-none">
+              <span className="block font-display text-xl font-medium tracking-tight text-ink">
+                spaced words
+              </span>
+              <span className="mt-1 block text-[9px] font-medium uppercase tracking-[0.22em] text-ink-soft">
+                vocabulario en contexto
+              </span>
+            </span>
+          </Link>
+
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Principal">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) => navLinkClass(isActive)}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            {streak > 0 && (
+              <span className="hidden items-center gap-1.5 rounded-full border border-line bg-card px-3 py-2 text-xs font-medium text-ink-soft sm:flex">
+                <Flame size={14} className="text-terracotta" aria-hidden="true" />
+                {streak} {streak === 1 ? 'día' : 'días'}
+              </span>
+            )}
+            <Link
+              to="/estudiar"
+              className="hidden rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-paper transition hover:bg-terracotta-dark sm:inline-flex"
+            >
+              Estudiar
+            </Link>
+          </div>
+        </div>
+
+        {storageWarning && (
+          <div className="border-t border-warning/20 bg-warning/10">
+            <div className="mx-auto flex w-full max-w-6xl items-start gap-2 px-5 py-2.5 text-sm text-warning sm:px-8">
+              <TriangleAlert
+                size={16}
+                className="mt-0.5 shrink-0"
+                aria-hidden="true"
+              />
+              <p>{storageWarning}</p>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main className="page-shell flex-1">
+        <Outlet />
+      </main>
+
+      <footer className="border-t border-line/70 pb-24 pt-6 md:pb-6">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 text-xs leading-5 text-ink-soft sm:px-8 md:flex-row md:items-center md:justify-between">
+          <p>
+            Contenido basado en RAE y ASALE. Las fuentes de cada palabra están en
+            su ficha.
+          </p>
+          <p>Progreso guardado solo en este navegador.</p>
+        </div>
+      </footer>
+
+      <nav
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-card/95 backdrop-blur-md md:hidden"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        aria-label="Navegación móvil"
+      >
+        <div className="grid grid-cols-3">
+          {navItems.map((item) => {
+            const Icon = item.icon
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `flex flex-col items-center gap-1 px-2 py-3 text-[11px] font-medium transition ${
+                    isActive ? 'text-terracotta' : 'text-ink-soft'
+                  }`
+                }
+              >
+                <Icon size={19} aria-hidden="true" />
+                {item.label}
+              </NavLink>
+            )
+          })}
+        </div>
+      </nav>
+    </div>
+  )
+}

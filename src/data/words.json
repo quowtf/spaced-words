@@ -1,0 +1,817 @@
+[
+  {
+    "id": "quintaesencial",
+    "slug": "quintaesencial",
+    "word": "quintaesencial",
+    "partOfSpeech": "adjetivo",
+    "collection": "Esencia y naturaleza",
+    "level": "avanzado",
+    "definition": "Que representa la esencia más pura o el ejemplo más perfecto de algo.",
+    "simpleExplanation": "Se usa cuando algo reúne de manera ejemplar las características de una categoría o de una cualidad.",
+    "use": "Sirve para destacar un caso que encarna una cualidad en su forma más pura. Suele aparecer en registros cultos, críticos y ensayísticos.",
+    "synonyms": ["esencial", "prototípico", "representativo"],
+    "synonymsNote": "No son equivalentes exactos: esencial señala lo constitutivo; prototípico y representativo destacan el carácter modélico.",
+    "antonyms": ["secundario", "accidental", "periférico"],
+    "antonymsNote": "Según el contexto. No existe un antónimo léxico exacto.",
+    "relatedWords": ["quintaesencia", "esencia", "prototipo", "ejemplo"],
+    "lexicalFamily": ["quintaesencia", "quintaesenciar", "quintaesencial"],
+    "morphology": {
+      "root": "quintaesenci-",
+      "prefixes": [],
+      "suffixes": ["-al"],
+      "note": "Adjetivo derivado del sustantivo quintaesencia. El DLE consultado no registra quintaesencial como lema."
+    },
+    "etymology": "Derivado de quintaesencia, forma preferida por el DPD frente a quinta esencia. El DLE define quintaesencia como «lo más puro, fino y acendrado de una cosa».",
+    "literalMeaning": "Relativo o perteneciente a la quintaesencia.",
+    "figurativeMeaning": "Que es el ejemplo más puro o representativo de una cualidad, una clase o una época.",
+    "examples": [
+      {
+        "text": "La novela es un ejemplo quintaesencial del realismo mágico.",
+        "context": "Crítica literaria"
+      },
+      {
+        "text": "Ese gesto es quintaesencial de su manera de entender la amistad.",
+        "context": "Conversación cotidiana"
+      }
+    ],
+    "commonErrors": [
+      "Escribir «quinta esencial» cuando se usa el adjetivo: la forma asentada es «quintaesencial».",
+      "Tratarlo como sustantivo: «el quintaesencial». Funciona como adjetivo.",
+      "Atribuirle una entrada propia en el DLE: no aparece como lema en la edición consultada, aunque deriva de quintaesencia."
+    ],
+    "differences": [
+      {
+        "word": "esencial",
+        "difference": "Esencial indica lo que constituye o fundamenta algo; quintaesencial destaca el ejemplo más puro o representativo de una cualidad."
+      },
+      {
+        "word": "quintaesencia",
+        "difference": "Quintaesencia es el sustantivo; quintaesencial es el adjetivo que describe algo como manifestación de esa esencia."
+      }
+    ],
+    "modelSentence": "La sobriedad de la fachada es quintaesencial del estilo mediterráneo.",
+    "productionPrompt": "¿Qué adjetivo usarías para decir que algo es el ejemplo más puro de una cualidad o categoría?",
+    "cloze": "La ceremonia fue un ejemplo ______ de la hospitalidad de la región.",
+    "sources": [
+      {
+        "title": "DLE — quintaesencia",
+        "url": "https://dle.rae.es/quintaesencia",
+        "accessed": "2026-12-13"
+      },
+      {
+        "title": "DPD — quintaesencia",
+        "url": "https://www.rae.es/dpd/quintaesencia",
+        "accessed": "2026-12-13"
+      }
+    ],
+    "status": "verificado",
+    "editorialNote": "El DLE 24.ª ed. (consulta 2026) registra quintaesencia, pero no quintaesencial como lema. La definición del adjetivo se apoya en el sustantivo y en su uso documentado; se indica para no atribuir al diccionario una entrada que no tiene."
+  },
+  {
+    "id": "idiosincrasia",
+    "slug": "idiosincrasia",
+    "word": "idiosincrasia",
+    "partOfSpeech": "sustantivo femenino",
+    "collection": "Persona y carácter",
+    "level": "avanzado",
+    "definition": "Manera de ser distintiva y propia de un individuo o de una colectividad.",
+    "simpleExplanation": "Conjunto de rasgos que hacen que una persona o un grupo sea como es.",
+    "use": "Se emplea para hablar del carácter, las costumbres o los rasgos culturales propios de alguien.",
+    "synonyms": [
+      "carácter",
+      "naturaleza",
+      "personalidad",
+      "individualidad",
+      "particularidad",
+      "singularidad",
+      "peculiaridad"
+    ],
+    "synonymsNote": "Son aproximados. Idiosincrasia suele implicar un conjunto de rasgos, no uno solo.",
+    "antonyms": [],
+    "antonymsNote": "No se registra un antónimo léxico exacto. En contexto podrían oponerse uniformidad o generalidad, pero no son equivalentes.",
+    "relatedWords": ["idiosincrásico", "idiosincrático", "carácter", "personalidad"],
+    "lexicalFamily": [
+      "idiosincrásico",
+      "idiosincrásica",
+      "idiosincrático",
+      "idiosincrática"
+    ],
+    "morphology": {
+      "root": "idiosincras-",
+      "prefixes": [],
+      "suffixes": ["-ia"],
+      "note": "Préstamo del griego. Se analiza como raíz más sufijo nominal, sin prefijos productivos en español."
+    },
+    "etymology": "Del griego ἰδιοσυγκρασία idiosynkrasía, «temperamento particular».",
+    "literalMeaning": "Temperamento o manera de ser propia de una persona.",
+    "figurativeMeaning": "Por extensión, conjunto de rasgos culturales que distinguen a una colectividad.",
+    "examples": [
+      {
+        "text": "La idiosincrasia del pueblo se refleja en sus fiestas y en su manera de recibir a los visitantes.",
+        "context": "Cultura"
+      },
+      {
+        "text": "Cada equipo tiene una idiosincrasia que condiciona su forma de trabajar.",
+        "context": "Trabajo"
+      }
+    ],
+    "commonErrors": [
+      "Escribir «idiosincracia» por «idiosincrasia».",
+      "Confundirla con «ideología»: la idiosincrasia es un modo de ser, no un sistema de ideas.",
+      "Usarla para un rasgo aislado: designa un conjunto de rasgos."
+    ],
+    "differences": [
+      {
+        "word": "carácter",
+        "difference": "Carácter es el modo de ser de una persona; idiosincrasia enfatiza lo distintivo y propio de un individuo o de una colectividad."
+      },
+      {
+        "word": "cultura",
+        "difference": "Cultura es un conjunto amplio de prácticas y significados; idiosincrasia destaca los rasgos peculiares que identifican a una persona o grupo."
+      }
+    ],
+    "modelSentence": "La idiosincrasia de la región explica muchas de sus costumbres.",
+    "productionPrompt": "¿Qué sustantivo nombra el conjunto de rasgos propios y distintivos de una persona o colectividad?",
+    "cloze": "La ______ del barrio se reconoce en su manera de celebrar las fiestas.",
+    "sources": [
+      {
+        "title": "DLE — idiosincrasia",
+        "url": "https://dle.rae.es/idiosincrasia",
+        "accessed": "2026-12-13"
+      },
+      {
+        "title": "DLE — idiosincrásico",
+        "url": "https://dle.rae.es/idiosincr%C3%A1sico",
+        "accessed": "2026-12-13"
+      }
+    ],
+    "status": "verificado"
+  },
+  {
+    "id": "inherente",
+    "slug": "inherente",
+    "word": "inherente",
+    "partOfSpeech": "adjetivo",
+    "collection": "Esencia y naturaleza",
+    "level": "intermedio",
+    "definition": "Que por su naturaleza está de tal manera unido a algo que no se puede separar de ello.",
+    "simpleExplanation": "Que forma parte inseparable de algo.",
+    "use": "Describe cualidades, derechos, riesgos o consecuencias que acompañan necesariamente a una cosa.",
+    "synonyms": [
+      "consustancial",
+      "inmanente",
+      "constitutivo",
+      "connatural",
+      "propio",
+      "innato",
+      "esencial",
+      "inseparable"
+    ],
+    "synonymsNote": "No todos son intercambiables. Inherente insiste en la unión inseparable.",
+    "antonyms": ["separable"],
+    "antonymsNote": "El DLE registra separable como antónimo. Extrínseco puede oponerse en contextos filosóficos, pero no es un antónimo exacto de inherente.",
+    "relatedWords": ["inherencia", "intrínseco", "esencial", "inseparable"],
+    "lexicalFamily": ["inherencia"],
+    "morphology": {
+      "root": "inhaer- (latín)",
+      "prefixes": ["in- (latino, «en»; no es prefijo negativo)"],
+      "suffixes": ["-ente (participio presente latino)"],
+      "note": "Es un préstamo latino. En español no se analiza como derivación productiva."
+    },
+    "etymology": "Del latín inhaerens, -entis, participio presente activo de inhaerēre, «estar unido».",
+    "literalMeaning": "Unido o adherido a algo.",
+    "figurativeMeaning": "No tiene un sentido figurado estable. Se usa en sentido abstracto para cualidades, derechos o riesgos.",
+    "examples": [
+      {
+        "text": "El riesgo es inherente a toda inversión.",
+        "context": "Economía"
+      },
+      {
+        "text": "La responsabilidad es inherente al ejercicio del poder.",
+        "context": "Ética y política"
+      }
+    ],
+    "commonErrors": [
+      "Decir «inherente de» en lugar de «inherente a».",
+      "Interpretar el prefijo in- como negación: aquí procede del latín in-, «en», no de un in- privativo."
+    ],
+    "differences": [
+      {
+        "word": "intrínseco",
+        "difference": "Intrínseco se opone a extrínseco y destaca lo interno o esencial; inherente insiste en que algo no puede separarse de aquello a lo que pertenece."
+      },
+      {
+        "word": "innato",
+        "difference": "Innato se aplica a lo que nace con un ser vivo; inherente puede aplicarse a derechos, riesgos o propiedades de cualquier cosa."
+      }
+    ],
+    "modelSentence": "La responsabilidad es inherente al ejercicio del poder.",
+    "productionPrompt": "¿Qué adjetivo describe una cualidad que no se puede separar de algo?",
+    "cloze": "El desgaste es ______ al uso constante de la herramienta.",
+    "sources": [
+      {
+        "title": "DLE — inherente",
+        "url": "https://dle.rae.es/inherente",
+        "accessed": "2026-12-13"
+      },
+      {
+        "title": "DLE — inherencia",
+        "url": "https://dle.rae.es/inherencia",
+        "accessed": "2026-12-13"
+      }
+    ],
+    "status": "verificado"
+  },
+  {
+    "id": "contingencia",
+    "slug": "contingencia",
+    "word": "contingencia",
+    "partOfSpeech": "sustantivo femenino",
+    "collection": "Pensamiento y conocimiento",
+    "level": "intermedio",
+    "definition": "Cualidad de contingente; cosa que puede suceder o no suceder.",
+    "simpleExplanation": "Posibilidad de que algo ocurra o no; hecho incierto o imprevisto.",
+    "use": "Se usa para hablar de hechos posibles, riesgos o situaciones que requieren previsión.",
+    "synonyms": [
+      "posibilidad",
+      "probabilidad",
+      "eventualidad",
+      "casualidad",
+      "albur",
+      "azar",
+      "riesgo",
+      "peligro",
+      "emergencia"
+    ],
+    "synonymsNote": "El contexto decide si se refiere a lo posible, a lo imprevisto o a un riesgo. Riesgo, peligro y emergencia corresponden a la contingencia negativa.",
+    "antonyms": ["seguridad"],
+    "antonymsNote": "El DLE registra seguridad como antónimo. En filosofía se opone a necesidad.",
+    "relatedWords": ["contingente", "eventualidad", "riesgo", "necesidad"],
+    "lexicalFamily": ["contingente"],
+    "morphology": {
+      "root": "contingent-",
+      "prefixes": [],
+      "suffixes": ["-ia"],
+      "note": "Sustantivo derivado del adjetivo contingente."
+    },
+    "etymology": "Del latín contingentia.",
+    "literalMeaning": "Cualidad de lo que puede ser o no ser.",
+    "figurativeMeaning": "No tiene un sentido figurado estable. Por extensión designa un hecho imprevisto o un riesgo.",
+    "examples": [
+      {
+        "text": "El plan contempla varias contingencias, como un retraso en la entrega.",
+        "context": "Gestión de proyectos"
+      },
+      {
+        "text": "La contingencia de la vida humana ha ocupado a los filósofos.",
+        "context": "Filosofía"
+      }
+    ],
+    "commonErrors": [
+      "Confundir «contingencia» con «emergencia»: una emergencia es un tipo de contingencia negativa, no cualquier contingencia.",
+      "Usarla como sinónimo exacto de «casualidad»: la contingencia puede ser una posibilidad sin azar."
+    ],
+    "differences": [
+      {
+        "word": "eventualidad",
+        "difference": "Eventualidad es la posibilidad de que algo suceda; contingencia puede designar la cualidad de lo no necesario o un hecho imprevisto que exige previsión."
+      },
+      {
+        "word": "necesidad",
+        "difference": "En filosofía, lo contingente puede no ser; lo necesario no puede no ser."
+      }
+    ],
+    "modelSentence": "Todo proyecto debe prever las contingencias más probables.",
+    "productionPrompt": "¿Qué sustantivo nombra un hecho que puede suceder o no suceder?",
+    "cloze": "El presupuesto incluye un fondo para una ______ imprevista.",
+    "sources": [
+      {
+        "title": "DLE — contingencia",
+        "url": "https://dle.rae.es/contingencia",
+        "accessed": "2026-12-13"
+      }
+    ],
+    "status": "verificado"
+  },
+  {
+    "id": "antitesis",
+    "slug": "antitesis",
+    "word": "antítesis",
+    "partOfSpeech": "sustantivo femenino",
+    "collection": "Argumentación",
+    "level": "intermedio",
+    "definition": "Persona o cosa enteramente opuesta en sus condiciones a otra; oposición o contrariedad de dos juicios o afirmaciones.",
+    "simpleExplanation": "Lo que es completamente opuesto a otra cosa; también, la oposición entre dos ideas.",
+    "use": "Sirve para contrastar ideas, personas o estilos. En filosofía y retórica designa una oposición.",
+    "synonyms": ["oposición", "antagonismo"],
+    "synonymsNote": "Son los equivalentes que registra el DLE. Contraste o contrariedad pueden acercarse en algunos contextos, pero no son equivalentes exactos.",
+    "antonyms": [],
+    "antonymsNote": "No tiene antónimo léxico exacto. En dialéctica se relaciona con tesis y síntesis, pero no son antónimos.",
+    "relatedWords": ["antitético", "tesis", "síntesis", "contraste"],
+    "lexicalFamily": ["antitético", "antitética"],
+    "morphology": {
+      "root": "tesis",
+      "prefixes": ["anti-"],
+      "suffixes": [],
+      "note": "Del griego antíthesis. El prefijo anti- expresa oposición."
+    },
+    "etymology": "Del latín tardío antithĕsis, y este del griego ἀντίθεσις antíthesis.",
+    "literalMeaning": "Oposición de dos juicios o afirmaciones.",
+    "figurativeMeaning": "Persona o cosa que encarna lo contrario de otra; recurso retórico de contraste.",
+    "examples": [
+      {
+        "text": "Su manera de trabajar es la antítesis de la de su socio.",
+        "context": "Trabajo"
+      },
+      {
+        "text": "La antítesis entre teoría y práctica organiza el ensayo.",
+        "context": "Ensayo académico"
+      }
+    ],
+    "commonErrors": [
+      "Confundir antítesis con antónimo: el antónimo es una relación entre palabras; la antítesis es una oposición de ideas, cosas o enunciados.",
+      "Escribir «antitesis» sin tilde."
+    ],
+    "differences": [
+      {
+        "word": "antónimo",
+        "difference": "Antónimo es una palabra de significado opuesto; antítesis es una oposición conceptual, retórica o filosófica."
+      },
+      {
+        "word": "paradoja",
+        "difference": "La paradoja une ideas que parecen contradictorias; la antítesis enfrenta dos términos opuestos."
+      }
+    ],
+    "modelSentence": "La calma del campo es la antítesis del ruido de la ciudad.",
+    "productionPrompt": "¿Qué sustantivo designa una idea o cosa completamente opuesta a otra?",
+    "cloze": "Su estilo sereno es la ______ de la estética barroca.",
+    "sources": [
+      {
+        "title": "DLE — antítesis",
+        "url": "https://dle.rae.es/ant%C3%ADtesis",
+        "accessed": "2026-12-13"
+      }
+    ],
+    "status": "verificado"
+  },
+  {
+    "id": "paradigma",
+    "slug": "paradigma",
+    "word": "paradigma",
+    "partOfSpeech": "sustantivo masculino",
+    "collection": "Pensamiento y conocimiento",
+    "level": "intermedio",
+    "definition": "Ejemplo o ejemplar; teoría o conjunto de teorías aceptado como base para resolver problemas y avanzar en el conocimiento.",
+    "simpleExplanation": "Modelo que sirve de ejemplo o marco aceptado para pensar y resolver problemas.",
+    "use": "Se usa para hablar de modelos ejemplares y, en ciencia, de marcos teóricos compartidos.",
+    "synonyms": [
+      "prototipo",
+      "modelo",
+      "arquetipo",
+      "ejemplo",
+      "ejemplar",
+      "muestra",
+      "pauta",
+      "canon"
+    ],
+    "synonymsNote": "No todos equivalen: paradigma puede implicar un marco aceptado, no solo un ejemplo.",
+    "antonyms": [],
+    "antonymsNote": "No se registra un antónimo léxico exacto. En contexto pueden oponerse excepción o anomalía, pero no son equivalentes.",
+    "relatedWords": ["paradigmático", "modelo", "teoría", "canon"],
+    "lexicalFamily": ["paradigmático", "paradigmática"],
+    "morphology": {
+      "root": "paradigm-",
+      "prefixes": [],
+      "suffixes": [],
+      "note": "Préstamo del griego. No se analiza con prefijos o sufijos productivos del español."
+    },
+    "etymology": "Del latín tardío paradigma, y este del griego παράδειγμα parádeigma.",
+    "literalMeaning": "Ejemplo o ejemplar.",
+    "figurativeMeaning": "Marco teórico o modelo aceptado por una comunidad; también, caso que representa perfectamente una clase.",
+    "examples": [
+      {
+        "text": "El paradigma newtoniano dominó la física durante siglos.",
+        "context": "Historia de la ciencia"
+      },
+      {
+        "text": "Su carrera es un paradigma de constancia y trabajo.",
+        "context": "Conversación cotidiana"
+      }
+    ],
+    "commonErrors": [
+      "Usar «paradigma» como sinónimo de «problema» o «situación».",
+      "Confundirlo con «parábola» por semejanza fónica."
+    ],
+    "differences": [
+      {
+        "word": "modelo",
+        "difference": "Modelo es más general; paradigma suele implicar un marco aceptado o un ejemplo que sirve de referencia."
+      },
+      {
+        "word": "teoría",
+        "difference": "Una teoría explica fenómenos; un paradigma es el marco de supuestos y modelos que orienta la investigación."
+      }
+    ],
+    "modelSentence": "La sostenibilidad se ha convertido en un nuevo paradigma de diseño.",
+    "productionPrompt": "¿Qué sustantivo nombra un modelo o marco de ideas aceptado como base?",
+    "cloze": "La teoría de la relatividad cambió el ______ de la física moderna.",
+    "sources": [
+      {
+        "title": "DLE — paradigma",
+        "url": "https://dle.rae.es/paradigma",
+        "accessed": "2026-12-13"
+      }
+    ],
+    "status": "verificado"
+  },
+  {
+    "id": "epistemologia",
+    "slug": "epistemologia",
+    "word": "epistemología",
+    "partOfSpeech": "sustantivo femenino",
+    "collection": "Pensamiento y conocimiento",
+    "level": "avanzado",
+    "definition": "Teoría de los fundamentos y métodos del conocimiento científico.",
+    "simpleExplanation": "Rama de la filosofía que estudia cómo se produce, justifica y valida el conocimiento científico.",
+    "use": "Se emplea en filosofía, ciencia y estudios sobre metodología.",
+    "synonyms": ["gnoseología", "teoría del conocimiento"],
+    "synonymsNote": "Gnoseología se usa a menudo como sinónimo. En sentido estricto, puede abarcar el conocimiento en general, mientras que epistemología suele centrarse en el conocimiento científico.",
+    "antonyms": [],
+    "antonymsNote": "No se registra un antónimo léxico exacto.",
+    "relatedWords": ["epistemológico", "epistemólogo", "gnoseología", "metodología"],
+    "lexicalFamily": [
+      "epistemológico",
+      "epistemológica",
+      "epistemólogo",
+      "epistemóloga"
+    ],
+    "morphology": {
+      "root": "epistem- (griego epistḗmē, «conocimiento»)",
+      "prefixes": [],
+      "suffixes": ["-logía (estudio, tratado)"],
+      "note": "Compuesto griego: epistḗmē + -logía."
+    },
+    "etymology": "Del griego ἐπιστήμη epistḗmē, «conocimiento», y -logía.",
+    "literalMeaning": "Estudio o teoría del conocimiento científico.",
+    "figurativeMeaning": "No tiene un sentido figurado estable.",
+    "examples": [
+      {
+        "text": "La epistemología analiza cómo se justifican las hipótesis científicas.",
+        "context": "Filosofía de la ciencia"
+      },
+      {
+        "text": "Un debate epistemológico puede cuestionar qué cuenta como evidencia.",
+        "context": "Metodología"
+      }
+    ],
+    "commonErrors": [
+      "Confundir epistemología con ontología: la primera estudia el conocimiento; la segunda, el ser.",
+      "Escribir «epistemologia» sin tilde."
+    ],
+    "differences": [
+      {
+        "word": "ontología",
+        "difference": "La ontología estudia el ser y lo que existe; la epistemología estudia cómo conocemos y justificamos el conocimiento."
+      },
+      {
+        "word": "gnoseología",
+        "difference": "Gnoseología es el término más general para la teoría del conocimiento; epistemología se especializa con frecuencia en el conocimiento científico."
+      }
+    ],
+    "modelSentence": "La epistemología ayuda a distinguir una hipótesis comprobable de una creencia.",
+    "productionPrompt": "¿Qué disciplina filosófica estudia los fundamentos del conocimiento científico?",
+    "cloze": "La ______ examina qué hace que una explicación científica sea válida.",
+    "sources": [
+      {
+        "title": "DLE — epistemología",
+        "url": "https://dle.rae.es/epistemolog%C3%ADa",
+        "accessed": "2026-12-13"
+      }
+    ],
+    "status": "verificado"
+  },
+  {
+    "id": "ontologia",
+    "slug": "ontologia",
+    "word": "ontología",
+    "partOfSpeech": "sustantivo femenino",
+    "collection": "Pensamiento y conocimiento",
+    "level": "avanzado",
+    "definition": "Parte de la metafísica que trata del ser en general y de sus propiedades trascendentales.",
+    "simpleExplanation": "Rama de la filosofía que estudia qué es el ser, qué existe y cómo se relacionan las cosas.",
+    "use": "Se usa en filosofía y, por extensión, en informática para sistemas de conceptos y relaciones.",
+    "synonyms": ["metafísica", "filosofía"],
+    "synonymsNote": "Son hiperónimos, no equivalentes exactos: la ontología es una parte de la metafísica.",
+    "antonyms": [],
+    "antonymsNote": "No se registra un antónimo léxico exacto.",
+    "relatedWords": ["ontológico", "ontólogo", "metafísica", "epistemología"],
+    "lexicalFamily": ["ontológico", "ontológica", "ontólogo", "ontóloga"],
+    "morphology": {
+      "root": "onto- (griego on, ontos, «ser»)",
+      "prefixes": [],
+      "suffixes": ["-logía (estudio, tratado)"],
+      "note": "Compuesto griego: onto- + -logía."
+    },
+    "etymology": "Del latín moderno ontologia, de onto- «onto-» y -logía «-logía».",
+    "literalMeaning": "Estudio del ser.",
+    "figurativeMeaning": "En informática, sistema de conceptos y relaciones que define un dominio.",
+    "examples": [
+      {
+        "text": "La ontología platónica distingue el mundo sensible del mundo inteligible.",
+        "context": "Historia de la filosofía"
+      },
+      {
+        "text": "La ontología de una base de datos define qué entidades existen y cómo se relacionan.",
+        "context": "Informática"
+      }
+    ],
+    "commonErrors": [
+      "Confundir ontología con epistemología.",
+      "Escribir «ontologia» sin tilde."
+    ],
+    "differences": [
+      {
+        "word": "metafísica",
+        "difference": "La metafísica es más amplia; la ontología es una de sus partes y se ocupa del ser en general."
+      },
+      {
+        "word": "epistemología",
+        "difference": "La ontología pregunta qué existe; la epistemología pregunta cómo conocemos."
+      }
+    ],
+    "modelSentence": "La ontología pregunta qué significa que algo exista.",
+    "productionPrompt": "¿Qué parte de la filosofía estudia el ser en general?",
+    "cloze": "La ______ de ese sistema define qué entidades existen y cómo se relacionan.",
+    "sources": [
+      {
+        "title": "DLE — ontología",
+        "url": "https://dle.rae.es/ontolog%C3%ADa",
+        "accessed": "2026-12-13"
+      }
+    ],
+    "status": "verificado"
+  },
+  {
+    "id": "intrinseco",
+    "slug": "intrinseco",
+    "word": "intrínseco",
+    "partOfSpeech": "adjetivo",
+    "collection": "Esencia y naturaleza",
+    "level": "intermedio",
+    "definition": "Íntimo, esencial.",
+    "simpleExplanation": "Que está dentro de la esencia de algo y no depende de factores externos.",
+    "use": "Se usa para distinguir lo propio de una cosa de lo que le viene de fuera.",
+    "synonyms": [
+      "inherente",
+      "esencial",
+      "propio",
+      "consustancial",
+      "connatural",
+      "innato",
+      "íntimo",
+      "interno",
+      "peculiar",
+      "característico",
+      "privativo",
+      "exclusivo",
+      "básico"
+    ],
+    "synonymsNote": "Son aproximados. Intrínseco se opone especialmente a extrínseco.",
+    "antonyms": ["extrínseco"],
+    "antonymsNote": "El DLE registra extrínseco como antónimo. En contexto, accesorio o accidental pueden acercarse.",
+    "relatedWords": ["intrínsecamente", "extrínseco", "inherente", "esencia"],
+    "lexicalFamily": ["intrínsecamente"],
+    "morphology": {
+      "root": "intrins- (latín intrinsĕcus)",
+      "prefixes": [],
+      "suffixes": [],
+      "note": "Préstamo latino. El sufijo latino -secus no es productivo en español."
+    },
+    "etymology": "Del latín intrinsĕcus, «interiormente».",
+    "literalMeaning": "Interior, que está dentro.",
+    "figurativeMeaning": "Esencial, propio de la naturaleza de algo; se usa sobre todo en sentido abstracto.",
+    "examples": [
+      {
+        "text": "El valor intrínseco de una obra no depende del precio de mercado.",
+        "context": "Arte y economía"
+      },
+      {
+        "text": "La calidad intrínseca del material explica su duración.",
+        "context": "Conversación cotidiana"
+      }
+    ],
+    "commonErrors": [
+      "Escribir «intrínsico» por «intrínseco».",
+      "Usarlo como sinónimo exacto de «interno»: intrínseco añade la idea de esencial."
+    ],
+    "differences": [
+      {
+        "word": "inherente",
+        "difference": "Inherente insiste en la unión inseparable; intrínseco se opone a extrínseco y destaca lo interno o esencial."
+      },
+      {
+        "word": "interno",
+        "difference": "Interno describe una posición o parte interior; intrínseco describe lo que pertenece a la esencia."
+      }
+    ],
+    "modelSentence": "La dignidad intrínseca de la persona no depende de su utilidad.",
+    "productionPrompt": "¿Qué adjetivo describe lo que pertenece a la esencia interna de algo?",
+    "cloze": "El interés ______ de la investigación no depende de su financiamiento.",
+    "sources": [
+      {
+        "title": "DLE — intrínseco",
+        "url": "https://dle.rae.es/intr%C3%ADnseco",
+        "accessed": "2026-12-13"
+      }
+    ],
+    "status": "verificado"
+  },
+  {
+    "id": "extrinseco",
+    "slug": "extrinseco",
+    "word": "extrínseco",
+    "partOfSpeech": "adjetivo",
+    "collection": "Esencia y naturaleza",
+    "level": "intermedio",
+    "definition": "Externo, no esencial.",
+    "simpleExplanation": "Que viene de fuera o no forma parte de la esencia de algo.",
+    "use": "Se usa para hablar de factores, motivos o causas externas.",
+    "synonyms": ["externo", "exterior", "accesorio", "accidental", "exógeno"],
+    "synonymsNote": "No son equivalentes exactos: extrínseco añade la idea de no esencial.",
+    "antonyms": ["intrínseco", "esencial"],
+    "antonymsNote": "El DLE registra ambos como antónimos.",
+    "relatedWords": ["extrínsecamente", "intrínseco", "externo", "exógeno"],
+    "lexicalFamily": ["extrínsecamente"],
+    "morphology": {
+      "root": "extrins- (latín extrinsĕcus)",
+      "prefixes": [],
+      "suffixes": [],
+      "note": "Préstamo latino. Sin afijos productivos en español."
+    },
+    "etymology": "Del latín extrinsĕcus.",
+    "literalMeaning": "Exterior, que viene de fuera.",
+    "figurativeMeaning": "No esencial, accesorio; se usa para causas o motivaciones externas.",
+    "examples": [
+      {
+        "text": "La motivación extrínseca depende de recompensas o castigos externos.",
+        "context": "Psicología"
+      },
+      {
+        "text": "Ese factor es extrínseco al problema y no altera su núcleo.",
+        "context": "Análisis"
+      }
+    ],
+    "commonErrors": [
+      "Escribir «extrínsico» por «extrínseco».",
+      "Confundirlo con «externo»: externo es más general; extrínseco implica que no es esencial."
+    ],
+    "differences": [
+      {
+        "word": "externo",
+        "difference": "Externo describe lo que está fuera; extrínseco añade que no pertenece a la esencia."
+      },
+      {
+        "word": "intrínseco",
+        "difference": "Intrínseco pertenece a la esencia; extrínseco viene de fuera o es accesorio."
+      }
+    ],
+    "modelSentence": "La recompensa económica es un incentivo extrínseco.",
+    "productionPrompt": "¿Qué adjetivo describe una causa externa y no esencial?",
+    "cloze": "La motivación ______ surge de premios o castigos externos.",
+    "sources": [
+      {
+        "title": "DLE — extrínseco",
+        "url": "https://dle.rae.es/extr%C3%ADnseco",
+        "accessed": "2026-12-13"
+      }
+    ],
+    "status": "verificado"
+  },
+  {
+    "id": "dialectica",
+    "slug": "dialectica",
+    "word": "dialéctica",
+    "partOfSpeech": "sustantivo femenino",
+    "collection": "Argumentación",
+    "level": "avanzado",
+    "definition": "Arte de dialogar, argumentar y discutir; relación entre opuestos; método de razonamiento que avanza mediante contradicciones y su superación.",
+    "simpleExplanation": "Método de argumentación y análisis que trabaja con oposiciones y busca una síntesis.",
+    "use": "Se usa en filosofía, retórica y análisis de conflictos.",
+    "synonyms": ["argumentación", "razonamiento", "lógica", "retórica"],
+    "synonymsNote": "No son equivalentes exactos. Dialéctica puede designar un método o una relación entre opuestos.",
+    "antonyms": [],
+    "antonymsNote": "No se registra un antónimo léxico exacto.",
+    "relatedWords": ["dialéctico", "tesis", "antítesis", "síntesis"],
+    "lexicalFamily": ["dialéctico", "dialéctica"],
+    "morphology": {
+      "root": "dialect- (griego dialektikḗ)",
+      "prefixes": [],
+      "suffixes": [],
+      "note": "Préstamo del griego. No se analiza con prefijos o sufijos productivos del español."
+    },
+    "etymology": "Del latín dialectĭca, y este del griego διαλεκτική dialektikḗ; la forma masculina, del latín dialectĭcus, del griego διαλεκτικός dialektikós.",
+    "literalMeaning": "Arte de dialogar y argumentar.",
+    "figurativeMeaning": "Relación entre opuestos; proceso de transformación por contradicción y superación.",
+    "examples": [
+      {
+        "text": "La dialéctica entre teoría y práctica atraviesa el debate educativo.",
+        "context": "Educación"
+      },
+      {
+        "text": "Hegel describió la dialéctica como un proceso de superación de contradicciones.",
+        "context": "Filosofía"
+      }
+    ],
+    "commonErrors": [
+      "Reducir «dialéctica» a «discusión»: también designa un método filosófico y una relación entre opuestos.",
+      "Escribir «dialectica» sin tilde."
+    ],
+    "differences": [
+      {
+        "word": "debate",
+        "difference": "El debate es una discusión organizada; la dialéctica puede ser un método de razonamiento o una relación entre opuestos."
+      },
+      {
+        "word": "retórica",
+        "difference": "La retórica estudia los recursos del discurso; la dialéctica se centra en la argumentación y la contradicción."
+      }
+    ],
+    "modelSentence": "La dialéctica entre libertad y responsabilidad atraviesa todo el debate.",
+    "productionPrompt": "¿Qué sustantivo nombra el método que relaciona opuestos y busca una síntesis?",
+    "cloze": "La ______ hegeliana avanza mediante contradicciones que se superan.",
+    "sources": [
+      {
+        "title": "DLE — dialéctico, dialéctica",
+        "url": "https://dle.rae.es/dial%C3%A9ctico",
+        "accessed": "2026-12-13"
+      }
+    ],
+    "status": "verificado"
+  },
+  {
+    "id": "ambivalencia",
+    "slug": "ambivalencia",
+    "word": "ambivalencia",
+    "partOfSpeech": "sustantivo femenino",
+    "collection": "Persona y carácter",
+    "level": "avanzado",
+    "definition": "Condición de ambivalente; en psicología, estado de ánimo en el que coexisten dos emociones o sentimientos opuestos.",
+    "simpleExplanation": "Coexistencia de dos sentimientos, actitudes o valoraciones opuestas hacia algo.",
+    "use": "Se usa para describir relaciones, decisiones o reacciones emocionales contradictorias.",
+    "synonyms": [],
+    "synonymsNote": "No se registra un sinónimo léxico exacto. «Ambigüedad» se aproxima en algunos contextos, pero se refiere a la interpretación, no a sentimientos opuestos.",
+    "antonyms": [],
+    "antonymsNote": "No se registra un antónimo léxico exacto.",
+    "relatedWords": ["ambivalente", "ambigüedad", "contradicción"],
+    "lexicalFamily": ["ambivalente"],
+    "morphology": {
+      "root": "valenc-",
+      "prefixes": ["ambi- («ambos»)"],
+      "suffixes": ["-ia"],
+      "note": "Formado sobre el modelo de equivalencia, con ambi- y el sufijo -ia."
+    },
+    "etymology": "Del latín ambi- «ambos» y la terminación de equivalencia, a partir del alemán Ambivalenz.",
+    "literalMeaning": "Condición de lo que presenta dos valores o interpretaciones.",
+    "figurativeMeaning": "Estado afectivo en el que coexisten emociones opuestas, como amor y odio.",
+    "examples": [
+      {
+        "text": "Siente ambivalencia ante la mudanza: entusiasmo por lo nuevo y miedo a lo que deja.",
+        "context": "Psicología cotidiana"
+      },
+      {
+        "text": "La ambivalencia del personaje lo hace creíble: ama y teme aquello que busca.",
+        "context": "Análisis literario"
+      }
+    ],
+    "commonErrors": [
+      "Confundir ambivalencia con ambigüedad: la ambigüedad afecta la interpretación de un mensaje; la ambivalencia afecta sentimientos o valoraciones opuestas.",
+      "Usarla para una simple duda: la ambivalencia implica coexistencia de opuestos."
+    ],
+    "differences": [
+      {
+        "word": "ambigüedad",
+        "difference": "Ambigüedad es la posibilidad de más de una interpretación; ambivalencia es la coexistencia de sentimientos o valores opuestos."
+      },
+      {
+        "word": "contradicción",
+        "difference": "Contradicción es una oposición lógica entre afirmaciones; ambivalencia es una experiencia afectiva o valorativa dual."
+      }
+    ],
+    "modelSentence": "La ambivalencia del personaje lo hace creíble: ama y teme aquello que busca.",
+    "productionPrompt": "¿Qué sustantivo nombra la coexistencia de sentimientos opuestos hacia algo?",
+    "cloze": "Siente una profunda ______ hacia su ciudad natal: la añora y quiere irse.",
+    "sources": [
+      {
+        "title": "DLE — ambivalencia",
+        "url": "https://dle.rae.es/ambivalencia",
+        "accessed": "2026-12-13"
+      },
+      {
+        "title": "DLE — ambivalente",
+        "url": "https://dle.rae.es/ambivalente",
+        "accessed": "2026-12-13"
+      }
+    ],
+    "status": "verificado"
+  }
+]
