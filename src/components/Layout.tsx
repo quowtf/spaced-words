@@ -1,10 +1,11 @@
-import { Flame, House, Library, Play, TriangleAlert } from 'lucide-react'
+import { Flame, House, Layers, Library, Play, TriangleAlert } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useStudy } from '../context/StudyContext'
 
 const navItems = [
   { to: '/', label: 'Inicio', icon: House, end: true },
   { to: '/biblioteca', label: 'Biblioteca', icon: Library, end: false },
+  { to: '/cartas', label: 'Cartas', icon: Layers, end: false },
   { to: '/estudiar', label: 'Estudiar', icon: Play, end: false },
 ]
 
@@ -100,7 +101,7 @@ export function Layout() {
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
         aria-label="Navegación móvil"
       >
-        <div className="grid grid-cols-3">
+        <div className="grid grid-cols-4">
           {navItems.map((item) => {
             const Icon = item.icon
             return (

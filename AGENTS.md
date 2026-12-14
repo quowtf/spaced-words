@@ -67,14 +67,14 @@ spaced-words/
   vitest.config.ts
   tsconfig.json
   src/
-    components/        Badge, Layout, ProgressDots, ProgressRing, Section, TagList, WordCard
+    components/        Badge, Layout, ProgressDots, ProgressRing, Section, TagList, WordCard, WordGameCard
     context/           StudyContext.tsx
-    data/words.json    12 fichas verificadas
+    data/words.json    Fichas verificadas (12 iniciales)
     lib/srs.ts         Motor de repaso y sesión
     lib/storage.ts     Persistencia en localStorage
     lib/words.ts       Esquema Zod y carga de datos
     lib/*.test.ts      Pruebas de motor, datos y almacenamiento
-    pages/             Home, Library, WordDetail, Study, NotFound
+    pages/             Home, Library, Cards, WordDetail, Study, NotFound
     test/setup.ts      Configuración de Testing Library
     types/             word.ts, study.ts
     App.tsx
@@ -87,6 +87,7 @@ spaced-words/
 ```text
 /                 Inicio
 /biblioteca       Biblioteca
+/cartas           Cartas
 /palabra/:slug    Ficha
 /estudiar         Estudio
 ```
@@ -206,7 +207,7 @@ pnpm build
 ## Criterios de aceptación
 
 - `pnpm dev` abre la app local.
-- Las 12 palabras aparecen y se pueden buscar.
+- Las palabras del mazo aparecen y se pueden buscar.
 - La ficha muestra todos los campos y fuentes.
 - La sesión mezcla repasos y palabras nuevas.
 - El progreso sobrevive una recarga.
@@ -246,6 +247,7 @@ No forman parte de la primera versión. Si se retoman, mantener el alcance y no 
 
 ## Notas para el siguiente agente
 
+- Para agregar o completar palabras, sigue la skill local `add-word` (`../.agents/skills/add-word/SKILL.md`).
 - Leer este archivo antes de tocar código.
 - No modificar `../propuestaia.md`.
 - No inventar contenido lingüístico. Si falta una fuente, dejar `borrador` y explicar el vacío.

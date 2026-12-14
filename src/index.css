@@ -101,6 +101,30 @@
     height: 1px;
     background: var(--color-line);
   }
+
+  .game-card {
+    perspective: 1600px;
+  }
+
+  .game-card-inner {
+    transform-style: preserve-3d;
+    transition: transform 600ms cubic-bezier(0.22, 0.8, 0.28, 1);
+  }
+
+  .game-card.is-flipped .game-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .game-card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .game-card-back {
+    transform: rotateY(180deg);
+  }
 }
 
 @media (min-width: 640px) {

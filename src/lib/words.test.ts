@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { getCollections, words } from './words'
 
 describe('contenido semilla', () => {
-  it('contiene doce palabras', () => {
-    expect(words).toHaveLength(12)
+  it('contiene al menos doce palabras', () => {
+    expect(words.length).toBeGreaterThanOrEqual(12)
   })
 
   it('tiene identificadores y slugs únicos', () => {
@@ -11,9 +11,11 @@ describe('contenido semilla', () => {
     expect(new Set(words.map((word) => word.slug)).size).toBe(words.length)
   })
 
-  it('mantiene todas las fichas verificadas y completas', () => {
-    for (const word of words) {
-      expect(word.status, word.word).toBe('verificado')
+  it('mantiene completas las fichas verificadas', () => {
+    const verifiedWords = words.filter((word) => word.status === 'verificado')
+    expect(verifiedWords.length).toBeGreaterThanOrEqual(12)
+
+    for (const word of verifiedWords) {
       expect(word.sources.length, word.word).toBeGreaterThan(0)
       expect(word.examples.length, word.word).toBeGreaterThanOrEqual(2)
       expect(word.differences.length, word.word).toBeGreaterThanOrEqual(1)

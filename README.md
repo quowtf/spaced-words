@@ -2,7 +2,7 @@
 
 Aplicación web local para estudiar vocabulario español con fichas completas y repaso espaciado. Está basada en la propuesta de producto de [`../propuestaia.md`](../propuestaia.md) y en las reglas editoriales de [`../AGENTS.md`](../AGENTS.md).
 
-La primera versión incluye 12 palabras verificadas a mano, biblioteca con búsqueda, ficha lingüística completa, sesión de estudio con cuatro tipos de tarjeta y progreso guardado en el navegador.
+La primera versión arranca con 12 palabras verificadas a mano, biblioteca con búsqueda, ficha lingüística completa, sesión de estudio con cuatro tipos de tarjeta y progreso guardado en el navegador.
 
 ## Requisitos
 
@@ -44,6 +44,10 @@ Muestra los repasos pendientes, las palabras nuevas disponibles, la racha y el p
 ### Biblioteca
 
 Permite buscar por palabra, definición, sinónimo o palabra relacionada, y filtrar por colección. La búsqueda ignora tildes y mayúsculas.
+
+### Cartas
+
+Vista de mazo: cada palabra aparece como una carta de mesa con el mismo marco, el mismo reverso y las cinco perspectivas del método. No hay rarezas, niveles de poder ni jerarquías visuales entre cartas. El anverso muestra la palabra, su categoría y su raíz; el reverso, la definición y una oración modelo. Cada carta se puede voltear y enlaza a su ficha completa.
 
 ### Ficha de palabra
 
@@ -103,7 +107,7 @@ Si el dato guardado está corrupto o tiene una versión desconocida, la app arra
 
 ## Contenido y edición
 
-Las 12 palabras viven en [`src/data/words.json`](src/data/words.json). El esquema de validación está en [`src/lib/words.ts`](src/lib/words.ts) y los tipos en [`src/types/word.ts`](src/types/word.ts).
+Las palabras viven en [`src/data/words.json`](src/data/words.json). El esquema de validación está en [`src/lib/words.ts`](src/lib/words.ts) y los tipos en [`src/types/word.ts`](src/types/word.ts).
 
 Para añadir una palabra:
 
@@ -112,7 +116,9 @@ Para añadir una palabra:
 3. Añade al menos dos ejemplos, un error frecuente, una diferencia con otra palabra y una fuente con URL y fecha de acceso.
 4. No inventes etimologías, sinónimos, antónimos, citas ni fuentes. Si un dato no existe o no está comprobado, usa una lista vacía y una nota honesta.
 5. Marca `status` como `verificado` solo después de revisar el contenido; mientras tanto, usa `borrador`.
-6. Ejecuta `pnpm test` para validar el JSON contra el esquema.
+6. Ejecuta `pnpm test` para validar el JSON contra el esquema y `pnpm build` para comprobar tipos y compilación.
+
+Para que un agente añada o complete una ficha, usa la skill local [`add-word`](../.agents/skills/add-word/SKILL.md).
 
 ### Nota sobre «quintaesencial»
 
@@ -136,7 +142,7 @@ spaced-words/
     context/           Estado de estudio y persistencia
     data/words.json    Contenido semilla
     lib/               Validación, repaso espaciado y almacenamiento
-    pages/             Inicio, biblioteca, ficha, estudio y 404
+    pages/             Inicio, biblioteca, cartas, ficha, estudio y 404
     test/              Configuración de pruebas
     types/             Tipos de palabra y de estudio
     App.tsx            Rutas
@@ -150,6 +156,7 @@ Las rutas son:
 ```text
 /                 Inicio
 /biblioteca       Biblioteca
+/cartas           Cartas
 /palabra/:slug    Ficha
 /estudiar         Sesión
 ```
@@ -172,7 +179,7 @@ Las pruebas cubren:
 
 ## Límites conocidos
 
-- Solo hay 12 palabras; la propuesta completa habla de 365.
+- El mazo inicial tiene 12 palabras; la propuesta completa habla de 365. Ampliarlo requiere editar el JSON y validar con pruebas.
 - No hay editor, importación ni exportación de contenido.
 - No hay audio, pronunciación grabada ni transcripción fonética.
 - No hay cuentas, sincronización ni backend.
