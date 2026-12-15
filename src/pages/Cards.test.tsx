@@ -1,31 +1,25 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
-import { MemoryRouter } from 'react-router-dom'
-import { StudyProvider } from '../context/StudyContext'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { words } from '../lib/words'
+import { mockApi, renderWithStudy } from '../test/study'
 import { Cards } from './Cards'
-
-function renderCards() {
-  return render(
-    <MemoryRouter>
-      <StudyProvider>
-        <Cards />
-      </StudyProvider>
-    </MemoryRouter>,
-  )
-}
 
 describe('cartas', () => {
   beforeEach(() => {
     window.localStorage.clear()
   })
 
-  it('muestra una carta por palabra con su reverso', () => {
-    renderCards()
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('muestra una carta por palabra con su reverso', async () => {
+    mockApi()
+    renderWithStudy(<Cards />)
 
     expect(
-      screen.getByRole('heading', { name: 'El mazo' }),
+      await screen.findByRole('heading', { name: 'El mazo' }),
     ).toBeInTheDocument()
     expect(
       screen.getByText(`${words.length} cartas en el mazo`),
@@ -37,9 +31,10 @@ describe('cartas', () => {
 
   it('voltea la primera carta y la devuelve', async () => {
     const user = userEvent.setup()
-    renderCards()
+    mockApi()
+    renderWithStudy(<Cards />)
 
-    const [frontButton] = screen.getAllByRole('button', {
+    const [frontButton] = await screen.findAllByRole('button', {
       name: /ver el reverso/i,
     })
     expect(frontButton).toHaveAttribute('aria-pressed', 'false')

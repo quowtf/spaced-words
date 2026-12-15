@@ -1,6 +1,17 @@
-import { Flame, House, Layers, Library, Play, TriangleAlert } from 'lucide-react'
+import { useState } from 'react'
+import {
+  Flame,
+  House,
+  Layers,
+  Library,
+  LogOut,
+  Play,
+  TriangleAlert,
+} from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 import { useStudy } from '../context/StudyContext'
+import { ImportProgressBanner } from './ImportProgressBanner'
 
 const navItems = [
   { to: '/', label: 'Inicio', icon: House, end: true },
@@ -19,7 +30,17 @@ function navLinkClass(isActive: boolean): string {
 
 export function Layout() {
   const { data, storageWarning } = useStudy()
+  const { logout } = useAuth()
+  const [closingSession, setClosingSession] = useState(false)
   const streak = data.streak.current
+
+  async function handleLogout() {
+    if (closingSession) {
+      return
+    }
+    setClosingSession(true)
+    await logout()
+  }
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -65,6 +86,17 @@ export function Layout() {
             >
               Estudiar
             </Link>
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              disabled={closingSession}
+              aria-label="Cerrar sesión"
+              title="Cerrar sesión"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-2 text-xs font-medium text-ink-soft transition hover:border-terracotta/40 hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <LogOut size={14} aria-hidden="true" />
+              <span className="hidden sm:inline">Cerrar sesión</span>
+            </button>
           </div>
         </div>
 
@@ -80,6 +112,8 @@ export function Layout() {
             </div>
           </div>
         )}
+
+        <ImportProgressBanner />
       </header>
 
       <main className="page-shell flex-1">
@@ -92,7 +126,7 @@ export function Layout() {
             Contenido basado en RAE y ASALE. Las fuentes de cada palabra están en
             su ficha.
           </p>
-          <p>Progreso guardado solo en este navegador.</p>
+          <p>Progreso guardado en tu cuenta.</p>
         </div>
       </footer>
 

@@ -2,5 +2,10 @@ node_modules/
 dist/
 .screens/
 *.local
+.env
+.env.*
+!.env.example
+.vercel
 .DS_Store
 pnpm-debug.log*
+.env*

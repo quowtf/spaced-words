@@ -1,25 +1,46 @@
 # spaced words
 
-Aplicación web local para estudiar vocabulario español con fichas completas y repaso espaciado. Está basada en la propuesta de producto de [`../propuestaia.md`](../propuestaia.md) y en las reglas editoriales de [`../AGENTS.md`](../AGENTS.md).
+Aplicación web personal para estudiar vocabulario español con fichas completas y repaso espaciado. Un único usuario entra con contraseña y guarda su progreso en un servidor PostgreSQL (Neon); el contenido lingüístico sigue en JSON dentro del bundle. Está basada en la propuesta de producto de [`../propuestaia.md`](../propuestaia.md) y en las reglas editoriales de [`../AGENTS.md`](../AGENTS.md).
 
-La primera versión arranca con 12 palabras verificadas a mano, biblioteca con búsqueda, ficha lingüística completa, sesión de estudio con cuatro tipos de tarjeta y progreso guardado en el navegador.
+La app arranca con 12 palabras verificadas a mano, biblioteca con búsqueda, ficha lingüística completa, sesión de estudio con cuatro tipos de tarjeta y progreso sincronizado entre navegadores mediante la API.
 
 ## Requisitos
 
 - Node.js `^20.19.0` o `>=22.12.0`.
 - pnpm 12 o posterior. El proyecto fija `pnpm@12.23.0` en `packageManager`.
+- Una base de datos en [Neon](https://neon.tech) para desarrollo y producción.
+- Un proyecto en [Vercel](https://vercel.com) para el despliegue.
+- Vercel CLI (viene como dependencia de desarrollo) para levantar frontend y funciones a la vez.
+
+## Configuración
+
+Copia el ejemplo de variables y rellena los valores en `.env.local` (no se versiona):
+
+```bash
+cd spaced-words
+cp .env.example .env.local
+```
+
+| Variable | Uso |
+| --- | --- |
+| `DATABASE_URL` | Cadena de conexión PostgreSQL de Neon. |
+| `APP_PASSWORD` | Contraseña única del usuario. Se recomienda un mínimo de 24 caracteres. |
+| `AUTH_SECRET` | Secreto para firmar las sesiones. Genera uno con `openssl rand -base64 32`. |
+
+`.env.example` solo contiene nombres y comentarios. `.env`, `.env.local` y `.vercel/` están ignorados por git.
 
 ## Puesta en marcha
 
 ```bash
 cd spaced-words
 pnpm install
-pnpm dev
+pnpm db:migrate
+pnpm dev:full
 ```
 
-Abre la dirección que imprime Vite, normalmente <http://localhost:5173>.
+Abre la dirección que imprime Vercel CLI. El login necesita la API y la base de datos, así que `pnpm dev` (solo Vite) no sirve para usar la app completa: permite trabajar en la interfaz, pero las llamadas a `/api` no existen.
 
-Para probar la versión de producción:
+Para probar la compilación de producción del frontend:
 
 ```bash
 pnpm build
@@ -30,12 +51,32 @@ pnpm preview
 
 | Comando | Función |
 | --- | --- |
-| `pnpm dev` | Servidor local con recarga en caliente. |
-| `pnpm build` | Comprueba TypeScript y genera `dist/`. |
-| `pnpm preview` | Sirve la compilación de producción. |
+| `pnpm dev` | Solo Vite, sin API. Útil para maquetar. |
+| `pnpm dev:full` | Vercel CLI: frontend y funciones con `/api`. |
+| `pnpm build` | Comprueba TypeScript del cliente y del servidor y genera `dist/`. |
+| `pnpm preview` | Sirve la compilación de producción del frontend. |
 | `pnpm test` | Ejecuta las pruebas con Vitest. |
+| `pnpm db:generate` | Genera una migración SQL desde `server/schema.ts`. |
+| `pnpm db:migrate` | Aplica migraciones con `DATABASE_URL` de `.env.local`. |
+
+## Rutas
+
+```text
+/login            Entrada con contraseña
+/                 Inicio
+/biblioteca       Biblioteca
+/cartas           Cartas
+/palabra/:slug    Ficha
+/estudiar         Sesión
+```
+
+Todas las rutas salvo `/login` están protegidas en el cliente. El contenido de las palabras es público por diseño: la autenticación protege el progreso y la API, no las fichas.
 
 ## Uso
+
+### Entrada
+
+Una sola contraseña, sin registro. La sesión dura treinta días y se guarda en una cookie `HttpOnly`; al recargar o cerrar el navegador no hay que volver a escribirla. El pie de la app permite cerrar sesión.
 
 ### Inicio
 
@@ -79,31 +120,70 @@ Controles de teclado:
 - `2`: Bien.
 - `3`: Fácil.
 
-## Repaso espaciado
-
-Los intervalos son fijos: 1, 2, 4, 7, 14 y 30 días.
-
-| Calificación | Efecto |
-| --- | --- |
-| Otra vez | Vuelve al paso 0 y se revisa al día siguiente. Cuenta un fallo. |
-| Bien | Avanza un paso. |
-| Fácil | Avanza dos pasos. |
-
-Una tarjeta alcanza el dominio en el paso 6, tras seis repasos correctos. Una palabra está dominada cuando sus cuatro tarjetas llegan al paso 6. La racha cuenta días consecutivos con al menos una tarjeta calificada.
-
-El motor está en `src/lib/srs.ts` y sus reglas están cubiertas por pruebas.
-
 ## Persistencia y privacidad
 
-El progreso se guarda únicamente en `localStorage`, bajo la clave `spaced-words:v1`. No hay backend, cuentas, analítica ni sincronización.
+El progreso vive en una tabla `study_state` de Neon con una única fila del propietario, un `version` entero y la fecha de actualización. Cada `PUT` exige la versión esperada: si otra pestaña o dispositivo guardó antes, la API responde `409` y la app recarga el estado del servidor con un aviso, en lugar de pisar cambios.
 
-Para reiniciar el progreso, borra esa clave desde las herramientas de desarrollo del navegador:
+La sesión se firma con JWT HS256 y viaja en la cookie `sw_session` (`HttpOnly`, `Secure`, `SameSite=Lax`, 30 días). La contraseña se compara en el servidor mediante hashes SHA-256 en tiempo constante. No hay registro de usuarios ni recuperación automática de contraseña: para cambiarla se actualiza `APP_PASSWORD` en Vercel y se vuelve a desplegar; rotar `AUTH_SECRET` invalida todas las sesiones.
 
-```js
-localStorage.removeItem('spaced-words:v1')
+`localStorage` ya no es la fuente de verdad. Sus claves son:
+
+| Clave | Uso |
+| --- | --- |
+| `spaced-words:v1` | Progreso local heredado. Solo lectura, para la importación única. |
+| `spaced-words:v1:cache` | Última copia del estado del servidor `{ data, version, syncedAt }`. |
+| `spaced-words:v1:auth` | Bandera de sesión conocida para poder leer la caché sin red. No es seguridad. |
+
+Comportamiento sin conexión y conflictos:
+
+- Al entrar, la app carga el progreso del servidor y actualiza la caché.
+- Si falla la red y hay caché válida, muestra esa copia en modo solo lectura con un aviso; no simula guardados.
+- Si no hay red ni caché, muestra un error con botón de reintento.
+- Si el progreso guardado en este navegador es antiguo, la app ofrece importarlo una sola vez, y solo cuando el servidor está vacío. Nunca lo sube ni lo borra sin elegir `Importar progreso`.
+- Un conflicto de versión recarga el estado del servidor. Un fallo de red al guardar avisa y reintenta con el siguiente cambio.
+
+La caché local se puede borrar desde las herramientas del navegador sin afectar al progreso del servidor.
+
+## Estructura
+
+```text
+spaced-words/
+  api/                 Entrypoints de Vercel Functions (login, logout, session, state)
+  server/              Código de servidor: auth, http, db, schema, StateStore, handlers
+  shared/              Esquema Zod de StudyData compartido cliente/servidor
+  drizzle/             Migraciones SQL y metadatos de Drizzle
+  src/
+    components/        Piezas de interfaz reutilizables
+    context/           AuthContext y StudyContext (progreso remoto)
+    data/words.json    Contenido semilla
+    lib/               Validación, repaso, caché, cliente HTTP y almacenamiento heredado
+    pages/             Login, inicio, biblioteca, cartas, ficha, estudio y 404
+    test/              Configuración y helpers de pruebas
+    types/             Tipos de palabra y de estudio
+    App.tsx            Rutas y provider de autenticación
+    main.tsx           Entrada de React
+    index.css          Tailwind y tema editorial
+  vercel.json          Rewrite de SPA que excluye /api
+  AGENTS.md            Plan y contexto para agentes
 ```
 
-Si el dato guardado está corrupto o tiene una versión desconocida, la app arranca con un estado limpio y muestra un aviso, sin romperse.
+La spec de esta versión vive fuera del repositorio de la app, en [`../.agents/specs/auth-progreso-servidor/`](../.agents/specs/auth-progreso-servidor/README.md).
+
+## Despliegue en Vercel
+
+1. Crea el proyecto desde el repositorio y fija **Root Directory** en `spaced-words`. Vercel detecta Vite y ejecuta `pnpm build`.
+2. Configura `DATABASE_URL`, `APP_PASSWORD` y `AUTH_SECRET` en Production, Preview y Development. Pueden ser valores distintos por entorno; usa la base de Neon adecuada en cada uno.
+3. Aplica las migraciones a la base correspondiente:
+
+   ```bash
+   DATABASE_URL="postgres://..." pnpm exec drizzle-kit migrate
+   ```
+
+   `pnpm db:migrate` hace lo mismo leyendo `.env.local`, útil en local.
+4. Despliega. [`vercel.json`](vercel.json) reescribe las rutas de React Router a `index.html` sin interceptar las que empiezan por `/api`.
+5. Comprueba login, recarga de rutas como `/palabra/idiosincrasia`, persistencia entre dispositivos, conflicto entre pestañas, logout y los atributos de la cookie.
+
+No guardes secretos en el repositorio. Las migraciones se aplican manualmente; no se ejecutan en cada despliegue.
 
 ## Contenido y edición
 
@@ -133,34 +213,6 @@ El DLE de la 24.ª edición registra `quintaesencia`, pero no `quintaesencial` c
 - Las definiciones se apoyan en RAE, ASALE, Instituto Cervantes u otras fuentes académicas.
 - Las explicaciones, ejemplos y comparaciones son redacción propia.
 
-## Estructura
-
-```text
-spaced-words/
-  src/
-    components/        Piezas de interfaz reutilizables
-    context/           Estado de estudio y persistencia
-    data/words.json    Contenido semilla
-    lib/               Validación, repaso espaciado y almacenamiento
-    pages/             Inicio, biblioteca, cartas, ficha, estudio y 404
-    test/              Configuración de pruebas
-    types/             Tipos de palabra y de estudio
-    App.tsx            Rutas
-    main.tsx           Entrada de React
-    index.css          Tailwind y tema editorial
-  AGENTS.md            Plan y contexto para agentes
-```
-
-Las rutas son:
-
-```text
-/                 Inicio
-/biblioteca       Biblioteca
-/cartas           Cartas
-/palabra/:slug    Ficha
-/estudiar         Sesión
-```
-
 ## Pruebas
 
 ```bash
@@ -169,23 +221,30 @@ pnpm test
 
 Las pruebas cubren:
 
-- Cálculo de fechas y etiquetas de vencimiento.
-- Introducción de palabras y límite diario.
-- Avance, reinicio y dominio de tarjetas.
-- Racha y actividad diaria.
+- Reglas puras del repaso espaciado: fechas, introducción, avance, dominio y racha.
 - Validación del contenido semilla.
-- Persistencia y recuperación ante datos corruptos.
-- Flujo básico de una tarjeta en la interfaz.
+- Esquema compartido de `StudyData` y helper de estado vacío.
+- Verificación de contraseña, JWT, cookies, origen y lectura de cuerpos HTTP.
+- Handlers de login, logout, sesión y estado con `StateStore` en memoria.
+- Semántica de `StateStore` (creación, actualización atómica y conflicto de versión).
+- Cliente HTTP `apiRequest` y `ApiError`.
+- `AuthContext`: sesión, login, logout y bandera local.
+- Rutas protegidas, login, destino original y logout en `Layout`.
+- Caché local validada, carga remota, modo solo lectura, error con reintento, cola de guardado, conflictos y fallos de red.
+- Importación única del progreso heredado.
 
 ## Límites conocidos
 
+- Un solo usuario: no hay registro, cuentas múltiples, roles ni perfiles.
+- No hay recuperación automática de contraseña ni cambio desde la interfaz; se hace en Vercel.
+- No hay rate limiting distribuido, captcha ni auditoría de accesos; solo el retardo de login fallido y el mensaje genérico.
+- No hay escritura offline con cola ni sincronización en tiempo real; sin red solo se consulta la caché.
+- El conflicto de versión recarga el servidor; no fusiona estados.
+- El contenido de las palabras es público en el bundle.
 - El mazo inicial tiene 12 palabras; la propuesta completa habla de 365. Ampliarlo requiere editar el JSON y validar con pruebas.
-- No hay editor, importación ni exportación de contenido.
-- No hay audio, pronunciación grabada ni transcripción fonética.
-- No hay cuentas, sincronización ni backend.
+- No hay editor de contenido, importación/exportación de archivos, audio, pronunciación grabada ni transcripción fonética.
 - Los intervalos son fijos; no hay algoritmo adaptativo.
 - No hay modo oscuro.
-- El contenido debe editarse en el JSON y validarse con las pruebas.
 
 ## Fuentes y créditos
 

@@ -10,6 +10,8 @@ import {
   type WordStudyStatus,
 } from '../types/study'
 
+export { createEmptyStudyData } from '../../shared/studySchema'
+
 export const INTERVALS = [1, 2, 4, 7, 14, 30] as const
 export const MAX_STEP = INTERVALS.length
 export const NEW_WORDS_PER_DAY = 3
@@ -34,20 +36,6 @@ export function addDays(dateISO: string, days: number): string {
 
 export function reviewKey(wordId: string, cardType: CardType): string {
   return `${wordId}:${cardType}`
-}
-
-export function createEmptyStudyData(): StudyData {
-  return {
-    version: 1,
-    introducedWordIds: [],
-    dailyNewWords: {},
-    reviews: {},
-    streak: {
-      current: 0,
-      longest: 0,
-      lastStudyDate: null,
-    },
-  }
 }
 
 export function createReviewItem(

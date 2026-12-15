@@ -1,36 +1,10 @@
-import { z } from 'zod'
-import { CARD_TYPES, type StudyData } from '../types/study'
-import { createEmptyStudyData } from './srs'
+import {
+  createEmptyStudyData,
+  studyDataSchema,
+} from '../../shared/studySchema'
+import type { StudyData } from '../types/study'
 
 export const STORAGE_KEY = 'spaced-words:v1'
-
-const reviewSchema = z.object({
-  wordId: z.string().min(1),
-  cardType: z.enum(CARD_TYPES),
-  step: z.number().int().min(0),
-  dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  lastReviewed: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/)
-    .nullable(),
-  reviews: z.number().int().min(0),
-  lapses: z.number().int().min(0),
-})
-
-const studyDataSchema = z.object({
-  version: z.literal(1),
-  introducedWordIds: z.array(z.string()),
-  dailyNewWords: z.record(z.string(), z.array(z.string())),
-  reviews: z.record(z.string(), reviewSchema),
-  streak: z.object({
-    current: z.number().int().min(0),
-    longest: z.number().int().min(0),
-    lastStudyDate: z
-      .string()
-      .regex(/^\d{4}-\d{2}-\d{2}$/)
-      .nullable(),
-  }),
-})
 
 export interface LoadStudyDataResult {
   data: StudyData

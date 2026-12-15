@@ -1,51 +1,44 @@
-import { render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
-import { MemoryRouter } from 'react-router-dom'
-import { StudyProvider } from '../context/StudyContext'
-import { STORAGE_KEY } from '../lib/storage'
+import { screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   createEmptyStudyData,
   prepareSession,
   todayISO,
 } from '../lib/srs'
 import { words } from '../lib/words'
+import { mockApi, renderWithStudy } from '../test/study'
 import { Home } from './Home'
-
-function renderHome() {
-  return render(
-    <MemoryRouter>
-      <StudyProvider>
-        <Home />
-      </StudyProvider>
-    </MemoryRouter>,
-  )
-}
 
 describe('inicio', () => {
   beforeEach(() => {
     window.localStorage.clear()
   })
 
-  it('anuncia las tres palabras nuevas del día', () => {
-    renderHome()
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('anuncia las tres palabras nuevas del día', async () => {
+    mockApi()
+    renderWithStudy(<Home />)
 
     expect(
-      screen.getByText(/3 palabras disponibles hoy/i),
+      await screen.findByText(/3 palabras disponibles hoy/i),
     ).toBeInTheDocument()
     expect(
       screen.getByText(/hoy toca presentar 3 palabras nuevas/i),
     ).toBeInTheDocument()
   })
 
-  it('no ofrece palabras nuevas si ya se introdujeron las tres de hoy', () => {
+  it('no ofrece palabras nuevas si ya se introdujeron las tres de hoy', async () => {
     const today = todayISO()
     const data = prepareSession(words, createEmptyStudyData(), today).data
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+    mockApi({ data })
 
-    renderHome()
+    renderWithStudy(<Home />)
 
     expect(
-      screen.getByText(/hoy ya presentamos las palabras nuevas del día/i),
+      await screen.findByText(/hoy ya presentamos las palabras nuevas del día/i),
     ).toBeInTheDocument()
     expect(
       screen.queryByText(/palabras disponibles hoy/i),
