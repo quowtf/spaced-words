@@ -1,5 +1,5 @@
 import { integer, jsonb, pgTable, text, timestamp } from 'drizzle-orm/pg-core'
-import type { StudyData } from '../src/types/study'
+import type { StudyData } from '../src/types/study.js'
 
 export const studyState = pgTable('study_state', {
   id: text('id').primaryKey(),

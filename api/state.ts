@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { handleState } from '../server/handlers/state'
-import { getStateStore } from '../server/stateStore'
+import { handleState } from '../server/handlers/state.js'
+import { getStateStore } from '../server/stateStore.js'
 
 export default async function handler(
   req: VercelRequest,

@@ -260,7 +260,7 @@ Las pruebas de servidor usan `// @vitest-environment node`. Las de interfaz simu
 
 ## Despliegue
 
-- Root Directory del proyecto en Vercel: `spaced-words`.
+- Root Directory del proyecto en Vercel: la raíz del repositorio de la app (`spaced-words/`, es decir, `.`).
 - Variables en Production, Preview y Development: `DATABASE_URL`, `APP_PASSWORD`, `AUTH_SECRET`.
 - Migraciones manuales contra la base correspondiente:
 
@@ -273,7 +273,7 @@ Las pruebas de servidor usan `// @vitest-environment node`. Las de interfaz simu
 
 ## Estado actual
 
-Implementación con auth y progreso remoto completada el 2026-12-14, pendiente de la provisión real de Neon y del despliegue en Vercel.
+Implementación con auth y progreso remoto desplegada en producción el 2026-12-14 en <https://spaced-words.vercel.app>. Smoke test con navegador real superado.
 
 - [x] Plan de desarrollo creado.
 - [x] Proyecto Vite creado.
@@ -286,8 +286,8 @@ Implementación con auth y progreso remoto completada el 2026-12-14, pendiente d
 - [x] Cliente de auth, login y rutas protegidas.
 - [x] Progreso remoto, caché, conflictos e importación.
 - [x] Configuración de Vercel y documentación.
-- [ ] Migración aplicada en Neon.
-- [ ] Despliegue y smoke test en Vercel.
+- [x] Migración aplicada en Neon.
+- [x] Despliegue y smoke test en Vercel.
 
 ## Siguientes pasos posibles
 

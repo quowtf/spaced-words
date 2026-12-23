@@ -44,17 +44,20 @@ export function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/85 backdrop-blur-md">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link to="/" className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-terracotta text-paper">
-              <span className="font-display text-lg italic leading-none">s</span>
+      <header
+        className="sticky top-0 z-40 border-b border-line/80 bg-paper/85 backdrop-blur-md"
+        style={{ paddingTop: 'env(safe-area-inset-top)' }}
+      >
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-8 sm:py-4">
+          <Link to="/" className="flex items-center gap-2.5 sm:gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-terracotta text-paper sm:h-9 sm:w-9">
+              <span className="font-display text-base italic leading-none sm:text-lg">s</span>
             </span>
             <span className="leading-none">
-              <span className="block font-display text-xl font-medium tracking-tight text-ink">
+              <span className="block font-display text-lg font-medium tracking-tight text-ink sm:text-xl">
                 spaced words
               </span>
-              <span className="mt-1 block text-[9px] font-medium uppercase tracking-[0.22em] text-ink-soft">
+              <span className="mt-1 hidden text-[9px] font-medium uppercase tracking-[0.22em] text-ink-soft sm:block">
                 vocabulario en contexto
               </span>
             </span>
@@ -92,7 +95,7 @@ export function Layout() {
               disabled={closingSession}
               aria-label="Cerrar sesión"
               title="Cerrar sesión"
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-2 text-xs font-medium text-ink-soft transition hover:border-terracotta/40 hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-2.5 py-1.5 text-xs font-medium text-ink-soft transition hover:border-terracotta/40 hover:text-ink disabled:cursor-not-allowed disabled:opacity-60 sm:px-3 sm:py-2"
             >
               <LogOut size={14} aria-hidden="true" />
               <span className="hidden sm:inline">Cerrar sesión</span>

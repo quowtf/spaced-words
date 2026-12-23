@@ -63,7 +63,7 @@
     width: 100%;
     max-width: 72rem;
     margin-inline: auto;
-    padding: 2rem 1.25rem 7rem;
+    padding: 1.25rem 1.25rem 1.5rem;
   }
 
   .paper-card {
@@ -129,7 +129,7 @@
 
 @media (min-width: 640px) {
   .page-shell {
-    padding-inline: 2rem;
+    padding: 2rem 2rem 2rem;
   }
 }
 

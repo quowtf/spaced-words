@@ -46,21 +46,23 @@ export function WordGameCard({ word }: { word: Word }) {
             aria-label={`Ver el reverso de la carta ${word.word}`}
             className="absolute inset-0 z-10 cursor-pointer rounded-[1.5rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-terracotta"
           />
-          <div className="relative flex h-full flex-col items-center px-6 pb-5 pt-7 text-center">
-            <p className="line-clamp-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-ink-soft">
+          <div className="relative flex h-full flex-col items-center px-3 pb-4 pt-6 text-center sm:px-6 sm:pb-5 sm:pt-7">
+            <p className="line-clamp-1 text-[8px] font-semibold uppercase tracking-[0.2em] text-ink-soft sm:text-[9px]">
               {word.collection}
             </p>
-            <span aria-hidden="true" className="mt-3 h-px w-8 bg-line" />
+            <span aria-hidden="true" className="mt-2 h-px w-8 bg-line sm:mt-3" />
 
-            <div className="flex flex-1 flex-col items-center justify-center gap-2">
-              <h2 className="word-display text-balance break-words text-[1.9rem] text-ink">
+            <div className="flex flex-1 flex-col items-center justify-center gap-1.5 sm:gap-2">
+              <h2 className="word-display text-balance break-words text-[clamp(0.95rem,5vw,1.9rem)] text-ink">
                 {word.word}
               </h2>
-              <p className="text-xs italic text-ink-soft">{word.partOfSpeech}</p>
+              <p className="text-[10px] italic text-ink-soft sm:text-xs">
+                {word.partOfSpeech}
+              </p>
             </div>
 
             <div
-              className="flex items-center gap-2"
+              className="flex items-center gap-1.5 sm:gap-2"
               role="img"
               aria-label="Cinco perspectivas: origen, estructura, sonido, significado e intención"
             >
@@ -68,7 +70,7 @@ export function WordGameCard({ word }: { word: Word }) {
                 <span
                   key={perspective}
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 rotate-45 border border-terracotta/45"
+                  className="h-1 w-1 rotate-45 border border-terracotta/45 sm:h-1.5 sm:w-1.5"
                 />
               ))}
             </div>
@@ -87,29 +89,34 @@ export function WordGameCard({ word }: { word: Word }) {
             aria-label={`Ver el anverso de la carta ${word.word}`}
             className="absolute inset-0 z-10 cursor-pointer rounded-[1.5rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-terracotta"
           />
-          <div className="relative flex h-full flex-col px-6 pb-5 pt-7">
+          <div className="relative flex h-full flex-col px-3 pb-3 pt-5 sm:px-6 sm:pb-5 sm:pt-7">
             <div className="text-center">
-              <p className="word-display text-xl text-ink">{word.word}</p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+              <p className="word-display text-base text-ink sm:text-xl">
+                {word.word}
+              </p>
+              <p className="mt-0.5 text-[9px] uppercase tracking-[0.16em] text-ink-soft sm:mt-1 sm:text-[10px]">
                 {word.partOfSpeech}
               </p>
             </div>
-            <span aria-hidden="true" className="mx-auto my-3 h-px w-8 bg-line" />
+            <span aria-hidden="true" className="mx-auto my-2 h-px w-8 bg-line sm:my-3" />
 
-            <p className="line-clamp-5 text-[13px] leading-6 text-ink">
+            <p className="line-clamp-4 text-[11px] leading-4 text-ink sm:line-clamp-5 sm:text-[13px] sm:leading-6">
               {word.definition}
             </p>
 
-            <span aria-hidden="true" className="my-3 h-px bg-line" />
+            <span
+              aria-hidden="true"
+              className="hidden h-px bg-line sm:my-3 sm:block"
+            />
 
-            <p className="line-clamp-2 font-display text-sm italic leading-6 text-ink-soft">
+            <p className="line-clamp-2 hidden font-display text-sm italic leading-6 text-ink-soft sm:block">
               «{word.modelSentence}»
             </p>
 
-            <div className="mt-auto flex items-center justify-end gap-3 pt-4">
+            <div className="mt-auto flex items-center justify-end gap-3 pt-2 sm:pt-4">
               <Link
                 to={`/palabra/${word.slug}`}
-                className="relative z-20 inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-[11px] font-medium text-paper transition hover:bg-terracotta-dark"
+                className="relative z-20 inline-flex items-center gap-1 rounded-full bg-ink px-2.5 py-1 text-[10px] font-medium text-paper transition hover:bg-terracotta-dark sm:px-3 sm:py-1.5 sm:text-[11px]"
               >
                 Detalles
                 <ArrowUpRight size={12} aria-hidden="true" />

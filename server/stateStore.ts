@@ -1,9 +1,9 @@
 import { and, eq } from 'drizzle-orm'
 import type { NeonHttpDatabase } from 'drizzle-orm/neon-http'
-import type { StudyData } from '../src/types/study'
-import { createEmptyStudyData } from '../shared/studySchema'
-import { getDb } from './db'
-import { studyState } from './schema'
+import type { StudyData } from '../src/types/study.js'
+import { createEmptyStudyData } from '../shared/studySchema.js'
+import { getDb } from './db.js'
+import { studyState } from './schema.js'
 
 export const OWNER_ID = 'owner'
 

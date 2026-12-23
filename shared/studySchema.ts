@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CARD_TYPES, type StudyData } from '../src/types/study'
+import { CARD_TYPES, type StudyData } from '../src/types/study.js'
 
 const reviewSchema = z.object({
   wordId: z.string().min(1),

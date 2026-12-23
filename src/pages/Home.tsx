@@ -40,7 +40,7 @@ export function Home() {
   const recentWords = (introduced.length > 0 ? introduced : words).slice(0, 3)
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8 sm:space-y-12">
       <section className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
         <div>
           <p className="eyebrow">{todayLabel()}</p>

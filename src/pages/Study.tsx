@@ -30,7 +30,7 @@ function CardFace({
   const difference = word.differences[0]
 
   return (
-    <div className="flex min-h-[19rem] flex-col justify-between p-6 sm:min-h-[22rem] sm:p-8">
+    <div className="flex min-h-[13.5rem] flex-col justify-between p-5 sm:min-h-[22rem] sm:p-8">
       <div>
         <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-soft">
           {CARD_PROMPTS[cardType]}
@@ -38,27 +38,27 @@ function CardFace({
 
         {cardType === 'reconocimiento' && (
           <>
-            <p className="word-display mt-5 text-5xl text-ink sm:text-6xl">
+            <p className="word-display mt-4 text-4xl text-ink sm:mt-5 sm:text-6xl">
               {word.word}
             </p>
-            <p className="mt-4 text-sm text-ink-soft">
+            <p className="mt-3 text-sm text-ink-soft sm:mt-4">
               Piensa en su significado antes de revelar.
             </p>
           </>
         )}
 
         {cardType === 'produccion' && (
-          <p className="mt-5 font-display text-2xl leading-snug text-ink sm:text-3xl">
+          <p className="mt-4 font-display text-xl leading-snug text-ink sm:mt-5 sm:text-3xl">
             {word.productionPrompt}
           </p>
         )}
 
         {cardType === 'relaciones' && (
           <>
-            <p className="word-display mt-5 text-5xl text-ink sm:text-6xl">
+            <p className="word-display mt-4 text-4xl text-ink sm:mt-5 sm:text-6xl">
               {word.word}
             </p>
-            <p className="mt-4 text-lg leading-7 text-ink">
+            <p className="mt-3 text-base leading-7 text-ink sm:mt-4 sm:text-lg">
               ¿En qué se diferencia de{' '}
               <span className="font-medium text-terracotta">
                 {difference.word}
@@ -69,20 +69,20 @@ function CardFace({
         )}
 
         {cardType === 'contexto' && (
-          <p className="mt-5 font-display text-2xl leading-relaxed text-ink sm:text-3xl">
+          <p className="mt-4 font-display text-xl leading-relaxed text-ink sm:mt-5 sm:text-3xl">
             {word.cloze}
           </p>
         )}
       </div>
 
       {revealed && (
-        <div className="mt-7 border-t border-line pt-6">
+        <div className="mt-5 border-t border-line pt-5 sm:mt-7 sm:pt-6">
           {cardType === 'reconocimiento' && (
             <>
-              <p className="font-display text-2xl leading-snug text-ink">
+              <p className="font-display text-xl leading-snug text-ink sm:text-2xl">
                 {word.definition}
               </p>
-              <p className="mt-3 text-sm leading-6 text-ink-soft">
+              <p className="mt-2 text-sm leading-6 text-ink-soft sm:mt-3">
                 {word.simpleExplanation}
               </p>
             </>
@@ -90,8 +90,10 @@ function CardFace({
 
           {cardType === 'produccion' && (
             <>
-              <p className="word-display text-4xl text-ink">{word.word}</p>
-              <p className="mt-3 text-sm leading-6 text-ink-soft">
+              <p className="word-display text-3xl text-ink sm:text-4xl">
+                {word.word}
+              </p>
+              <p className="mt-2 text-sm leading-6 text-ink-soft sm:mt-3">
                 {word.definition}
               </p>
             </>
@@ -102,7 +104,7 @@ function CardFace({
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink-soft">
                 Diferencia con {difference.word}
               </p>
-              <p className="mt-2 font-display text-2xl leading-snug text-ink">
+              <p className="mt-2 font-display text-xl leading-snug text-ink sm:text-2xl">
                 {difference.difference}
               </p>
             </>
@@ -110,8 +112,10 @@ function CardFace({
 
           {cardType === 'contexto' && (
             <>
-              <p className="word-display text-4xl text-ink">{word.word}</p>
-              <p className="mt-3 font-display text-xl leading-snug text-ink-soft">
+              <p className="word-display text-3xl text-ink sm:text-4xl">
+                {word.word}
+              </p>
+              <p className="mt-2 font-display text-lg leading-snug text-ink-soft sm:mt-3 sm:text-xl">
                 {word.modelSentence}
               </p>
             </>
@@ -302,11 +306,11 @@ export function Study() {
   ]
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-4 sm:space-y-6">
       <div className="flex items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Estudio</p>
-          <h1 className="mt-2 font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+          <h1 className="mt-1.5 font-display text-2xl font-medium tracking-tight text-ink sm:mt-2 sm:text-4xl">
             Sesión de hoy
           </h1>
         </div>
@@ -329,7 +333,7 @@ export function Study() {
       </div>
 
       <div className="paper-card overflow-hidden">
-        <div className="flex items-center justify-between gap-3 border-b border-line bg-paper-deep/30 px-6 py-3 sm:px-8">
+        <div className="flex items-center justify-between gap-3 border-b border-line bg-paper-deep/30 px-5 py-2.5 sm:px-8 sm:py-3">
           <Badge tone="accent">{CARD_LABELS[current.cardType]}</Badge>
           <span className="text-xs text-ink-soft">{current.word.word}</span>
         </div>
@@ -337,7 +341,7 @@ export function Study() {
         <CardFace card={current} revealed={revealed} />
 
         {!revealed ? (
-          <div className="border-t border-line p-6 sm:p-8">
+          <div className="border-t border-line p-4 sm:p-8">
             <button
               type="button"
               onClick={() => setRevealed(true)}
@@ -346,24 +350,30 @@ export function Study() {
               Mostrar respuesta
               <ArrowRight size={17} aria-hidden="true" />
             </button>
-            <p className="mt-3 text-xs text-ink-soft">
+            <p className="mt-3 hidden text-xs text-ink-soft sm:block">
               También puedes pulsar <kbd>espacio</kbd> o <kbd>Enter</kbd>.
             </p>
           </div>
         ) : (
-          <div className="border-t border-line p-6 sm:p-8">
-            <div className="grid gap-2 sm:grid-cols-3">
+          <div className="border-t border-line p-4 sm:p-8">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
               {gradeOptions.map((option) => (
                 <button
                   key={option.grade}
                   type="button"
                   onClick={() => handleGrade(option.grade)}
-                  className={`flex flex-col items-center gap-1 rounded-xl border px-3 py-3 text-sm font-medium transition ${option.className}`}
+                  className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-sm font-medium transition sm:px-3 sm:py-3 ${option.className}`}
                 >
-                  <span className="flex items-center gap-2">
-                    <span className="text-[10px] opacity-60">{option.key}</span>
+                  <span className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
+                    <span className="hidden text-[10px] opacity-60 sm:inline">
+                      {option.key}
+                    </span>
                     {option.grade === 'again' && (
-                      <RotateCcw size={14} aria-hidden="true" />
+                      <RotateCcw
+                        size={14}
+                        className="hidden sm:block"
+                        aria-hidden="true"
+                      />
                     )}
                     {option.label}
                   </span>
@@ -373,7 +383,7 @@ export function Study() {
                 </button>
               ))}
             </div>
-            <p className="mt-3 text-center text-xs text-ink-soft">
+            <p className="mt-2 text-center text-[11px] text-ink-soft sm:mt-3 sm:text-xs">
               ¿Cómo te fue? La respuesta honesta ajusta el próximo repaso.
             </p>
           </div>

@@ -1,15 +1,15 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { z } from 'zod'
-import { studyDataSchema } from '../../shared/studySchema'
-import { hasValidSession } from '../auth'
+import { studyDataSchema } from '../../shared/studySchema.js'
+import { hasValidSession } from '../auth.js'
 import {
   hasValidOrigin,
   HttpError,
   readJsonBody,
   sendError,
   sendJson,
-} from '../http'
-import type { StateStore } from '../stateStore'
+} from '../http.js'
+import type { StateStore } from '../stateStore.js'
 
 const MAX_STATE_BODY_BYTES = 512 * 1024
 

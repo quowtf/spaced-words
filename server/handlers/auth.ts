@@ -5,15 +5,15 @@ import {
   getAuthSecret,
   hasValidSession,
   signSessionToken,
-} from '../auth'
+} from '../auth.js'
 import {
   hasValidOrigin,
   HttpError,
   readJsonBody,
   sendError,
   sendJson,
-} from '../http'
-import { verifyPassword } from '../password'
+} from '../http.js'
+import { verifyPassword } from '../password.js'
 
 const LOGIN_FAILURE_DELAY_MS = 350
 

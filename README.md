@@ -171,7 +171,7 @@ La spec de esta versión vive fuera del repositorio de la app, en [`../.agents/s
 
 ## Despliegue en Vercel
 
-1. Crea el proyecto desde el repositorio y fija **Root Directory** en `spaced-words`. Vercel detecta Vite y ejecuta `pnpm build`.
+1. Crea el proyecto desde el repositorio y deja **Root Directory** en la raíz del repositorio de la app (`spaced-words/`, es decir, `.`). Vercel detecta Vite y ejecuta `pnpm build`.
 2. Configura `DATABASE_URL`, `APP_PASSWORD` y `AUTH_SECRET` en Production, Preview y Development. Pueden ser valores distintos por entorno; usa la base de Neon adecuada en cada uno.
 3. Aplica las migraciones a la base correspondiente:
 
