@@ -89,7 +89,7 @@ export function WordGameCard({ word }: { word: Word }) {
             aria-label={`Ver el anverso de la carta ${word.word}`}
             className="absolute inset-0 z-10 cursor-pointer rounded-[1.5rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-terracotta"
           />
-          <div className="relative flex h-full flex-col px-3 pb-3 pt-5 sm:px-6 sm:pb-5 sm:pt-7">
+          <div className="relative flex h-full flex-col px-4 pb-4 pt-6 sm:px-6 sm:pb-5 sm:pt-7">
             <div className="text-center">
               <p className="word-display text-base text-ink sm:text-xl">
                 {word.word}
@@ -100,7 +100,7 @@ export function WordGameCard({ word }: { word: Word }) {
             </div>
             <span aria-hidden="true" className="mx-auto my-2 h-px w-8 bg-line sm:my-3" />
 
-            <p className="line-clamp-4 text-[11px] leading-4 text-ink sm:line-clamp-5 sm:text-[13px] sm:leading-6">
+            <p className="line-clamp-4 text-[11px] leading-[0.9rem] text-ink min-[360px]:line-clamp-6 sm:line-clamp-5 sm:text-[13px] sm:leading-6">
               {word.definition}
             </p>
 
@@ -113,13 +113,13 @@ export function WordGameCard({ word }: { word: Word }) {
               «{word.modelSentence}»
             </p>
 
-            <div className="mt-auto flex items-center justify-end gap-3 pt-2 sm:pt-4">
+            <div className="mt-auto pt-2 sm:flex sm:justify-end sm:pt-4">
               <Link
                 to={`/palabra/${word.slug}`}
-                className="relative z-20 inline-flex items-center gap-1 rounded-full bg-ink px-2.5 py-1 text-[10px] font-medium text-paper transition hover:bg-terracotta-dark sm:px-3 sm:py-1.5 sm:text-[11px]"
+                className="relative z-20 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-ink px-3 py-2 text-[11px] font-medium text-paper transition hover:bg-terracotta-dark sm:w-auto sm:px-3.5 sm:py-1.5 sm:text-xs"
               >
                 Detalles
-                <ArrowUpRight size={12} aria-hidden="true" />
+                <ArrowUpRight size={13} aria-hidden="true" />
               </Link>
             </div>
           </div>
