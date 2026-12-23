@@ -43,12 +43,12 @@ export function Layout() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <header
-        className="sticky top-0 z-40 border-b border-line/80 bg-paper/85 backdrop-blur-md"
-        style={{ paddingTop: 'env(safe-area-inset-top)' }}
-      >
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-8 sm:py-4">
+    <div
+      className="flex min-h-screen flex-col"
+      style={{ paddingTop: 'env(safe-area-inset-top)' }}
+    >
+      <header className="z-40 md:sticky md:top-0 md:border-b md:border-line/80 md:bg-paper/85 md:backdrop-blur-md">
+        <div className="mx-auto hidden w-full max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-8 sm:py-4 md:flex">
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-terracotta text-paper sm:h-9 sm:w-9">
               <span className="font-display text-base italic leading-none sm:text-lg">s</span>
@@ -93,12 +93,10 @@ export function Layout() {
               type="button"
               onClick={() => void handleLogout()}
               disabled={closingSession}
-              aria-label="Cerrar sesión"
-              title="Cerrar sesión"
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-2.5 py-1.5 text-xs font-medium text-ink-soft transition hover:border-terracotta/40 hover:text-ink disabled:cursor-not-allowed disabled:opacity-60 sm:px-3 sm:py-2"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-2 text-xs font-medium text-ink-soft transition hover:border-terracotta/40 hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
             >
               <LogOut size={14} aria-hidden="true" />
-              <span className="hidden sm:inline">Cerrar sesión</span>
+              Cerrar sesión
             </button>
           </div>
         </div>
@@ -123,7 +121,7 @@ export function Layout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-line/70 pb-24 pt-6 md:pb-6">
+      <footer className="footer-shell border-t border-line/70 pt-5 md:pt-6">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 text-xs leading-5 text-ink-soft sm:px-8 md:flex-row md:items-center md:justify-between">
           <p>
             Contenido basado en RAE y ASALE. Las fuentes de cada palabra están en

@@ -63,7 +63,11 @@
     width: 100%;
     max-width: 72rem;
     margin-inline: auto;
-    padding: 1.25rem 1.25rem 1.5rem;
+    padding: 1rem 1rem 1.25rem;
+  }
+
+  .footer-shell {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
 
   .paper-card {
@@ -137,6 +141,10 @@
   .page-shell {
     padding-top: 2.5rem;
     padding-bottom: 4rem;
+  }
+
+  .footer-shell {
+    padding-bottom: 1.5rem;
   }
 }
 
